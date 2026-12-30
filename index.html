@@ -3384,5 +3384,59 @@ var L={
 };
 document.querySelectorAll('#train-body .chs details').forEach(function(d){var s=d.querySelector('summary'),c=s.cloneNode(true);c.querySelectorAll('[aria-hidden]').forEach(function(x){x.remove()});var u=L[c.textContent.trim()];if(!u||d.querySelector('.chLink'))return;var a=document.createElement('a');a.className='chLink';a.href=u;a.target='_blank';a.rel='noopener';a.textContent='فتح القناة في الديسكورد';var n=document.createElement('div');n.className='chNote';n.innerHTML='<p>اضغط على الرابط، بعدها اضغط على <b dir="ltr">Following</b> ليتم تثبيت ظهور القناة لديك</p><img alt="زر Following" src="'+F+'">';d.appendChild(n);d.appendChild(a)})})()</script>
 <style>.chNote{margin:0 14px 10px;padding:10px 12px;border:1px dashed #5865f2;border-radius:12px;text-align:center}.chNote p{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font-size:13px}.chNote img{display:block;margin:0 auto;width:100%;max-width:240px;border-radius:8px}.chLink{display:block;margin:0 14px 14px;padding:11px;border-radius:12px;background:#5865f2;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;font-size:14px}</style>
+<style>#qz{margin-top:32px}#qz fieldset{border:1px solid #8884;border-radius:14px;padding:12px;margin:0 0 12px}#qz legend{font-weight:700;padding:0 6px}#qz label{display:flex;gap:10px;align-items:center;font-size:15px;color:inherit;padding:8px 0;margin:0}#qz label input{width:20px;height:20px;flex:none;margin:0}#qz .go{width:100%}#qzr .r{border:1px solid #8884;border-radius:12px;padding:10px 12px;margin-top:8px}</style>
+<script>
+(function(){
+var body=document.getElementById('train-body');if(!body)return;
+/* السؤال ثم الإجابات، والصحيحة دائماً أولاً (تُخلط عند العرض) */
+var Q=[
+['ماذا تفعل في قناة تسجيل دخول / خروج بعد انتهاء المناوبة؟','تعدل نفس الرسالة وتضيف وقت الخروج','ترسل رسالة جديدة بوقت الخروج','لا تفعل شيئاً'],
+['أين توثق العقوبة التي طبقتها بنفسك؟','عقوبات Chico','طلبات Chico','شات Chico'],
+['مخالفة وثقتها ولا تملك صلاحية عقوبتها، أين ترفعها؟','طلبات Chico','عقوبات Chico','تبريرات Chico'],
+['من تمنشن في طلب حظر الجهاز؟','@Administrator Chico','@Helper Chico','@Yujiro'],
+['كم تبريراً يسمح لك في الشهر؟','أربعة، واحد لكل أسبوع','اثنان','بلا حد'],
+['ما أقصى مدة للإجازة في الشهر؟','3 أيام','7 أيام','يوم واحد'],
+['ما التقييم المطلوب ممن يرد في Rating Alerts؟','4.80','4.50','5.00'],
+['شرط طلب تغيير المناوبة؟','مرور 15 يوماً على دخولك الفريق','مرور شهرين','لا يوجد شرط'],
+['كيف تعرف أن شكوى الديسكورد لك؟','رسالتك أول رسالة بعد فتح الشكوى','رأيت الشكوى أولاً','كتبت في شات الفريق'],
+['لم يتوفر دليل الحظر خلال ساعتين، ماذا تفعل؟','تطلب رفع الحظر','تغلق الشكوى','تنتظر يوماً'],
+['بماذا تنهي الشكوى بعد غلقها؟','تسجيل التذكرة','حذف الرسائل','منشن المودريتور'],
+['ما وظيفة الأمر /klist ؟','عرض آخر خمس حالات قتل','عرض الإداريين المتصلين','قلب المركبة'],
+['ما الأمر الذي يسحب مركبة إليك؟','/vget','/flip','/debuginfo'],
+['شرط استخدام /flip ؟','المركبة فارغة وظاهرة لك','وجود سائق فيها','صلاحية مودريتور'],
+['لاعب يطلب نقله إلى مكان آخر، ماذا تفعل؟','تعتذر لأنه ممنوع','تنقله','تطرده'],
+['لاعب يطلب مراقبة وهو داخل مبنى؟','تطلب منه تصوير الشاشة وفتح شكوى','تستخدم Freecam داخل المبنى','تتجاهله'],
+['ما عقوبة إهانة لاعب (CHAT1)؟','حظر 24 ساعة','كتم 10 دقائق','سجن 30 دقيقة'],
+['ما عقوبة القتل بالمركبات (RP9)؟','سجن 60 دقيقة','سجن 10 دقائق','حظر دائم'],
+['أي مما يلي ممنوع؟','التعامل مع اللاعبين في الخاص','سؤال اللاعب عن مشكلته','فتح التصوير عند المراقبة']];
+var box=document.createElement('article');box.id='qz';body.appendChild(box);
+function el(t,x,p){var e=document.createElement(t);if(x!=null)e.textContent=x;(p||box).appendChild(e);return e}
+el('h4','اختبار التدريب');el('p','اكتب اسمك وأجب عن كل الأسئلة. النتيجة تصل إلى الإدارة فقط.');
+var name=el('input');name.placeholder='اسمك في الخادم';name.maxLength=40;name.setAttribute('aria-label','اسمك');
+Q.forEach(function(q,n){var f=el('fieldset');el('legend',(n+1)+'. '+q[0],f);
+ q.slice(1).map(function(t,k){return{t:t,k:k,s:Math.random()}}).sort(function(a,b){return a.s-b.s}).forEach(function(o){
+  var l=el('label',null,f),r=el('input',null,l);r.type='radio';r.name='qz'+n;r.value=o.k;el('span',o.t,l)})});
+var send=el('button','إرسال الإجابات');send.type='button';send.className='main go';
+var say=el('p','');say.setAttribute('role','status');
+var admin=el('div');admin.id='qzr';
+async function use(n){return window.claude&&window.claude.use?await window.claude.use(n):null}
+send.onclick=async function(){
+ var picked=Q.map(function(_,n){return box.querySelector('input[name=qz'+n+']:checked')});
+ if(!name.value.trim())return say.textContent='اكتب اسمك أولاً';
+ var miss=picked.indexOf(null);if(miss>-1)return say.textContent='لم تجب عن السؤال '+(miss+1);
+ var wrong=[];picked.forEach(function(p,n){if(p.value!=='0')wrong.push(n+1)});
+ send.disabled=true;say.textContent='جاري الإرسال…';
+ try{var db=await use('db'),u=await use('user'),id=u&&await u.id();if(!db||!id)throw 0;
+  await db.doc('quiz/'+id).set({name:name.value.trim(),score:Q.length-wrong.length,total:Q.length,wrong:wrong,at:Date.now()});
+  say.textContent='✓ تم إرسال إجاباتك'}
+ catch(e){send.disabled=false;say.textContent='لم تُرسل. افتح الموقع من رابطه وأنت مسجل الدخول، واطلب من الإدارة صلاحية المشاركة.'}};
+/* لوحة النتائج: تظهر لصاحب الموقع فقط */
+(async function(){try{var u=await use('user'),db=await use('db');if(!u||!db||!await u.isOwner())return;
+ db.collection('quiz').onSnapshot(function(s){admin.textContent='';el('h5','نتائج المتدربين ('+s.docs.length+')',admin);
+  s.docs.map(function(d){return d.data()}).sort(function(a,b){return b.at-a.at}).forEach(function(r){
+   var c=el('div',null,admin);c.className='r';el('b',r.name+' : '+r.score+' من '+r.total,c);
+   el('div',(r.wrong&&r.wrong.length?'أخطأ في الأسئلة: '+r.wrong.join('، '):'كل الإجابات صحيحة')+' · '+new Date(r.at).toLocaleString('ar'),c)})},function(){})}catch(e){}})();
+})();
+</script>
 </body>
 </html>
