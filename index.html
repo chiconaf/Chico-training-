@@ -3341,7 +3341,13 @@ place();
 .chs summary bdi.cmdp small{grid-column:1;font:500 11.5px/1.5 AS,system-ui,sans-serif;opacity:.55}
 .chs details[open]>summary bdi.cmdp::before{background:var(--ac,#d9782a);color:#14100c}
 </style>
-<style>#train>div:first-child>button{display:none}</style>
-<script>addEventListener('load',function(){var t=document.getElementById('train');if(!t)return;if(!t.open)t.showModal();t.addEventListener('cancel',function(e){e.preventDefault()})})</script>
+<style>
+html,body{background:#0b0d12!important;overflow:hidden!important}
+body>*:not(#train):not(#dock):not(#bx):not(script):not(style){display:none!important}
+#train{height:100%!important;height:100dvh!important;overscroll-behavior:contain;box-shadow:0 0 0 100vmax #0b0d12}
+#train::backdrop{background:#0b0d12!important}
+#train>div:first-child>button,#dock .bk{display:none!important}
+</style>
+<script>(function(){var t=document.getElementById('train');if(!t)return;function o(){if(!t.open)t.showModal()}o();addEventListener('load',o);t.addEventListener('cancel',function(e){e.preventDefault()});t.addEventListener('close',function(){setTimeout(o,0)})})()</script>
 </body>
 </html>
