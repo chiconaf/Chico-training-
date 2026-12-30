@@ -3384,11 +3384,42 @@ var L={
 };
 document.querySelectorAll('#train-body .chs details').forEach(function(d){var s=d.querySelector('summary'),c=s.cloneNode(true);c.querySelectorAll('[aria-hidden]').forEach(function(x){x.remove()});var u=L[c.textContent.trim()];if(!u||d.querySelector('.chLink'))return;var a=document.createElement('a');a.className='chLink';a.href=u;a.target='_blank';a.rel='noopener';a.textContent='فتح القناة في الديسكورد';var n=document.createElement('div');n.className='chNote';n.innerHTML='<p>اضغط على الرابط، بعدها اضغط على <b dir="ltr">Following</b> ليتم تثبيت ظهور القناة لديك</p><img alt="زر Following" src="'+F+'">';d.appendChild(n);d.appendChild(a)})})()</script>
 <style>.chNote{margin:0 14px 10px;padding:10px 12px;border:1px dashed #5865f2;border-radius:12px;text-align:center}.chNote p{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font-size:13px}.chNote img{display:block;margin:0 auto;width:100%;max-width:240px;border-radius:8px}.chLink{display:block;margin:0 14px 14px;padding:11px;border-radius:12px;background:#5865f2;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;font-size:14px}</style>
-<style>#qz{margin-top:32px}#qz fieldset{border:1px solid #8884;border-radius:14px;padding:12px;margin:0 0 12px}#qz legend{font-weight:700;padding:0 6px}#qz label{display:flex;gap:10px;align-items:center;font-size:15px;color:inherit;padding:8px 0;margin:0}#qz label input{width:20px;height:20px;flex:none;margin:0}#qz .go{width:100%}#qzr .r{border:1px solid #8884;border-radius:12px;padding:10px 12px;margin-top:8px}</style>
+<style>
+#qz{margin-top:32px;--o:var(--a,#e08a3c)}
+#qz .box{border:1px solid color-mix(in srgb,var(--o) 35%,transparent);border-radius:26px;padding:20px 16px;background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--o) 20%,transparent),transparent),#8880800d;box-shadow:0 24px 50px -28px var(--o);text-align:center}
+#qz .t{font-size:23px;font-weight:900}#qz .s{font-size:13px;opacity:.7}
+#qz .bar2{height:8px;border-radius:9px;background:#8883;overflow:hidden;margin:10px 0 18px}#qz .bar2 i{display:block;height:100%;background:linear-gradient(270deg,#ffc46b,var(--o));transition:width .35s}
+#qz .num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#f6a04d,#d5502a);color:#fff;font-weight:900;font-size:18px}
+#qz .ask{font-size:19px;font-weight:800;line-height:1.8;margin:12px 0 16px}
+#qz button{width:100%;margin-top:10px;min-height:56px;border-radius:16px;font-size:15px}
+#qz .op{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border:1.5px solid #8884;background:#8881;color:inherit}
+#qz .op b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#8882}
+#qz .op[aria-pressed=true]{border-color:var(--o);background:color-mix(in srgb,var(--o) 20%,transparent)}
+#qz .op[aria-pressed=true] b{background:var(--o);color:#fff}
+#qz .nav{display:flex;gap:10px;margin-top:8px}
+#qz input{height:56px;border-radius:16px;text-align:center;margin:16px 0 4px}
+#qz .ring2{width:170px;height:170px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#8883 0)}
+#qz .ring2 div{width:140px;height:140px;border-radius:50%;background:#141b2a;color:#fff;display:grid;place-content:center;font-size:36px;font-weight:900;line-height:1.3}
+#qz .ring2 small{font-size:14px;opacity:.7}
+#qz .shot{margin-top:16px;padding:14px;border:2px dashed var(--o);border-radius:16px;font-weight:800;line-height:1.9}
+#qz .box{animation:qzin .3s ease-out}@keyframes qzin{from{opacity:0;transform:translateY(10px)}}
+#qz .ask{padding:18px 14px;border-radius:18px;background:#8881;border:1px solid #8883}
+#qz .op{box-shadow:0 8px 18px -14px #000;transition:.2s}#qz .op span{flex:1}#qz .op[aria-pressed=true]::after{content:"✓";color:var(--o);font-weight:900;font-size:20px}
+#qz button.main{background:linear-gradient(135deg,#f6a04d,#d5502a);border:0;box-shadow:0 12px 24px -12px #e0652a}#qz button:disabled{box-shadow:none}
+#qz .who{font-size:30px;font-weight:900;line-height:1.6}
+#qz .badge{display:inline-block;padding:4px 18px;border-radius:99px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);font-weight:800}
+#qz .ring2{width:150px;height:150px;margin:16px auto;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 45%,transparent))}#qz .ring2 div{width:124px;height:124px}
+#qz .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#qz .stats div{display:grid;padding:10px 4px;border-radius:16px;background:#8881;border:1px solid #8883}#qz .stats b{font-size:26px;line-height:1.3}#qz .stats span{font-size:12px;opacity:.7}
+#qz .map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0;direction:rtl}#qz .map i{font-style:normal;font-weight:800;font-size:13px;line-height:34px;border-radius:10px;color:#fff}
+#qz .map .y{background:#1f9d5c}#qz .map .no{background:#d23f45}
+#qz .head{margin:24px 0 4px;font-size:18px;font-weight:900}
+#qz .rv{display:grid;gap:6px;text-align:start;margin-top:10px;padding:12px 14px;border-radius:16px;background:#8881;border:1px solid #8883;border-inline-start:5px solid}
+#qz .rv.y{border-inline-start-color:#2fd178}#qz .rv.no{border-inline-start-color:#ff5a5f}
+#qz .rv b{font-size:14px;line-height:1.8}#qz .rv span{font-size:14px;opacity:.85}
+</style>
 <script>
 (function(){
 var body=document.getElementById('train-body');if(!body)return;
-/* السؤال ثم الإجابات، والصحيحة دائماً أولاً (تُخلط عند العرض) */
 var Q=[
 ['ماذا تفعل في قناة تسجيل دخول / خروج بعد انتهاء المناوبة؟','تعدل نفس الرسالة وتضيف وقت الخروج','ترسل رسالة جديدة بوقت الخروج','لا تفعل شيئاً'],
 ['أين توثق العقوبة التي طبقتها بنفسك؟','عقوبات Chico','طلبات Chico','شات Chico'],
@@ -3406,36 +3437,41 @@ var Q=[
 ['شرط استخدام /flip ؟','المركبة فارغة وظاهرة لك','وجود سائق فيها','صلاحية مودريتور'],
 ['لاعب يطلب نقله إلى مكان آخر، ماذا تفعل؟','تعتذر لأنه ممنوع','تنقله','تطرده'],
 ['لاعب يطلب مراقبة وهو داخل مبنى؟','تطلب منه تصوير الشاشة وفتح شكوى','تستخدم Freecam داخل المبنى','تتجاهله'],
-['ما عقوبة إهانة لاعب (CHAT1)؟','حظر 24 ساعة','كتم 10 دقائق','سجن 30 دقيقة'],
-['ما عقوبة القتل بالمركبات (RP9)؟','سجن 60 دقيقة','سجن 10 دقائق','حظر دائم'],
 ['أي مما يلي ممنوع؟','التعامل مع اللاعبين في الخاص','سؤال اللاعب عن مشكلته','فتح التصوير عند المراقبة']];
-var box=document.createElement('article');box.id='qz';body.appendChild(box);
-function el(t,x,p){var e=document.createElement(t);if(x!=null)e.textContent=x;(p||box).appendChild(e);return e}
-el('h4','اختبار التدريب');el('p','اكتب اسمك وأجب عن كل الأسئلة. النتيجة تصل إلى الإدارة فقط.');
-var name=el('input');name.placeholder='اسمك في الخادم';name.maxLength=40;name.setAttribute('aria-label','اسمك');
-Q.forEach(function(q,n){var f=el('fieldset');el('legend',(n+1)+'. '+q[0],f);
- q.slice(1).map(function(t,k){return{t:t,k:k,s:Math.random()}}).sort(function(a,b){return a.s-b.s}).forEach(function(o){
-  var l=el('label',null,f),r=el('input',null,l);r.type='radio';r.name='qz'+n;r.value=o.k;el('span',o.t,l)})});
-var send=el('button','إرسال الإجابات');send.type='button';send.className='main go';
-var say=el('p','');say.setAttribute('role','status');
-var admin=el('div');admin.id='qzr';
-async function use(n){return window.claude&&window.claude.use?await window.claude.use(n):null}
-send.onclick=async function(){
- var picked=Q.map(function(_,n){return box.querySelector('input[name=qz'+n+']:checked')});
- if(!name.value.trim())return say.textContent='اكتب اسمك أولاً';
- var miss=picked.indexOf(null);if(miss>-1)return say.textContent='لم تجب عن السؤال '+(miss+1);
- var wrong=[];picked.forEach(function(p,n){if(p.value!=='0')wrong.push(n+1)});
- send.disabled=true;say.textContent='جاري الإرسال…';
- try{var db=await use('db'),u=await use('user'),id=u&&await u.id();if(!db||!id)throw 0;
-  await db.doc('quiz/'+id).set({name:name.value.trim(),score:Q.length-wrong.length,total:Q.length,wrong:wrong,at:Date.now()});
-  say.textContent='✓ تم إرسال إجاباتك'}
- catch(e){send.disabled=false;say.textContent='لم تُرسل. افتح الموقع من رابطه وأنت مسجل الدخول، واطلب من الإدارة صلاحية المشاركة.'}};
-/* لوحة النتائج: تظهر لصاحب الموقع فقط */
-(async function(){try{var u=await use('user'),db=await use('db');if(!u||!db||!await u.isOwner())return;
- db.collection('quiz').onSnapshot(function(s){admin.textContent='';el('h5','نتائج المتدربين ('+s.docs.length+')',admin);
-  s.docs.map(function(d){return d.data()}).sort(function(a,b){return b.at-a.at}).forEach(function(r){
-   var c=el('div',null,admin);c.className='r';el('b',r.name+' : '+r.score+' من '+r.total,c);
-   el('div',(r.wrong&&r.wrong.length?'أخطأ في الأسئلة: '+r.wrong.join('، '):'كل الإجابات صحيحة')+' · '+new Date(r.at).toLocaleString('ar'),c)})},function(){})}catch(e){}})();
+var root=document.createElement('article');root.id='qz';body.appendChild(root);
+var box,name='',ans=[],order=[],i=0;
+function el(t,x,c,p){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;(p||box).appendChild(e);return e}
+function btn(x,c,p,f){var b=el('button',x,c,p);b.type='button';b.onclick=f;return b}
+function fresh(){root.textContent='';box=el('div',null,'box',root)}
+function show(){box.scrollIntoView({block:'nearest'})}
+function start(){fresh();ans=[];i=0;
+ order=Q.map(function(q){return q.slice(1).map(function(t,k){return{t:t,k:k,s:Math.random()}}).sort(function(a,b){return a.s-b.s})});
+ el('div','🏆 اختبار التدريب','t');el('div',Q.length+' سؤالاً، سؤال في كل مرة','s');
+ var inp=el('input');inp.placeholder='اكتب اسمك في الخادم';inp.maxLength=40;inp.value=name;inp.setAttribute('aria-label','اسمك');
+ btn('ابدأ الاختبار','main',box,function(){name=inp.value.trim();if(!name)return inp.focus();ask();show()})}
+function ask(){fresh();el('div','السؤال '+(i+1)+' من '+Q.length,'s');
+ el('i',null,null,el('div',null,'bar2')).style.width=(i+1)/Q.length*100+'%';
+ el('span',i+1,'num');el('div',Q[i][0],'ask');var next,all=[];
+ order[i].forEach(function(o,n){var b=btn(null,'op',box,function(){ans[i]=o.k;all.forEach(function(x){x.setAttribute('aria-pressed',x===b)});next.disabled=false});
+  el('b',['أ','ب','ج'][n],null,b);el('span',o.t,null,b);b.setAttribute('aria-pressed',ans[i]===o.k);all.push(b)});
+ var nav=el('div',null,'nav');
+ if(i)btn('السابق','',nav,function(){i--;ask();show()});
+ next=btn(i<Q.length-1?'التالي':'عرض النتيجة','main',nav,function(){if(i<Q.length-1){i++;ask();show()}else{result();show()}});
+ next.disabled=ans[i]===undefined}
+function result(){var ok=ans.filter(function(a){return a===0}).length,n=Q.length,p=Math.round(ok/n*100),tries=1;
+ try{tries=(+localStorage.getItem('helper-quiz-tries')||0)+1;localStorage.setItem('helper-quiz-tries',tries)}catch(e){}
+ fresh();var col=p>=80?'#2fd178':p>=50?'#f2b23a':'#ff5a5f';box.style.setProperty('--c',col);
+ el('div','نتيجة اختبار التدريب','s');el('div',name,'who');
+ el('div',p>=80?'🏆 ممتاز':p>=50?'👍 جيد':'📚 تحتاج إلى مراجعة','badge');
+ var r=el('div',null,'ring2');r.style.setProperty('--p',p+'%');r.style.setProperty('--c',col);el('div',p+'%',null,r);
+ var st=el('div',null,'stats');[[ok,'صحيحة','#2fd178'],[n-ok,'خاطئة','#ff5a5f'],[tries,'المحاولة','var(--o)']].forEach(function(x){var d=el('div',null,null,st);el('b',x[0],null,d).style.color=x[2];el('span',x[1],null,d)});
+ var map=el('div',null,'map');ans.forEach(function(a,k){el('i',k+1,a===0?'y':'no',map)});
+ el('div',new Date().toLocaleString('ar-IQ'),'s');
+ el('div','📸 صوّر النتيجة مع الأسئلة كاملة وأرسلها إلى الإدارة','shot');
+ el('div','الأسئلة وإجاباتك','head');
+ ans.forEach(function(a,k){var y=a===0,d=el('div',null,'rv '+(y?'y':'no'));el('b',(k+1)+'. '+Q[k][0],null,d);el('span',(y?'✓ ':'✗ ')+Q[k][a+1],null,d)});
+ btn('↻ إعادة الاختبار','',box,function(){start();show()})}
+start();
 })();
 </script>
 </body>
